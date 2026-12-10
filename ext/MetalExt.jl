@@ -4,6 +4,10 @@ export MetalAccelerator, MetalAccelerator_LUdecomp
 export discover_accelerator, mna_decomp, mna_solve
 
 using Metal
+using LinearAlgebra
+using BenchmarkTools
+
+using CAMNAS
 
 using CAMNAS.Accelerators: AbstractAccelerator,
                            AcceleratorProperties,
@@ -13,7 +17,8 @@ import CAMNAS.Accelerators: discover_accelerator,
                             mna_decomp,
                             mna_solve,
                             get_tdp,
-                            getPerformanceIndicator
+                            getPerformanceIndicator,
+                            ludecomp_type
 
 # Register in Camnas on module load
 function __init__()
@@ -31,10 +36,12 @@ struct MetalAccelerator <: AbstractAccelerator
 end
 
 # DenseMatrix since Sparse Matrix support for Metal.jl is not implemented yet.
-struct lu_decomp <: AbstractLUdecomp
+struct MetalAccelerator_LUdecomp <: AbstractLUdecomp
     lu_decomp::LU{Float32, MtlMatrix{Float32, Metal.PrivateStorage}, MtlVector{UInt32, Metal.PrivateStorage}}
     inverse::LU{Float32, MtlMatrix{Float32, Metal.PrivateStorage}, MtlVector{UInt32, Metal.PrivateStorage}}
 end
+
+ludecomp_type(::Type{MetalAccelerator}) = MetalAccelerator_LUdecomp
 
 function discover_accelerator(accelerators::Vector{AbstractAccelerator}, accelerator::MetalAccelerator)
     @debug "discovering MetalAccelerator"

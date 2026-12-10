@@ -11,8 +11,6 @@ Its key features include:
 
 ## Building the DPsim plugin
 
-### ⚠️ #53 Due to a known issue, backends aren't automatically selected and have to be added manually.<br>There is a simple workaround: See https://github.com/RWTH-ACS/CAMNAS.jl/issues/53
-
 ### With Docker (recommended)
 #### Building the container
 First build the docker container with the following command:
@@ -113,6 +111,9 @@ To ensure compatibility with DPsim, three test case inputs of different sizes ar
 sudo docker build -t camnas .
 sudo docker run -it --device nvidia.com/gpu=all -v .:/app/dpsim/dpsim/src/SolverPlugins/CAMNAS.jl -t camnas /bin/bash
 ```
+
+### Automatic backend detection and extension loading
+Available backends such as CUDA or Metal are detected automatically. See <em>Project.toml</em> for examples on adding weakdeps and extensions. They are automatically probed by <em>build.jl</em>. When not building a shared library, they have to be added manually in the package manager.
 
 ## Contribution
 We require all commits to be signed-off by the contributer. By doing this, you state that you agree to the terms of the "Developer Certificate of Origin (DCO)" (https://developercertificate.org), for the submitted contribution.

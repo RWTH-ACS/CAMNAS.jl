@@ -14,6 +14,8 @@ int init_wrapper(struct dpsim_csr_matrix *matrix)
 
     init_julia(argc, argv);
     init(matrix);
+
+    return 0;
 };
 
 void cleanup_wrapper(void)
